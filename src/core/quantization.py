@@ -1,4 +1,5 @@
 import numpy as np
+from typing import Optional
 
 class Quantizer:
     """
@@ -6,8 +7,8 @@ class Quantizer:
     Handles both quantization (value → index) and dequantization (index → reconstructed value).
     """
 
-    def __init__(self, step: float, midrise: bool = False):
-        self.step = float(step)
+    def __init__(self, step: int, midrise: bool = False):
+        self.step = step
         self.midrise = midrise
 
     def quantize(self, x: np.ndarray) -> np.ndarray:
@@ -26,7 +27,7 @@ class Quantizer:
             return q * self.step
 
 
-def deadzone_quantize(x: np.ndarray, delta: float, deadzone: float = None) -> np.ndarray:
+def deadzone_quantize(x: np.ndarray, delta: float, deadzone: Optional[float] = None) -> np.ndarray:
     """
     Deadzone quantization used in image/video compression (e.g., JPEG2000).
     """
@@ -38,7 +39,7 @@ def deadzone_quantize(x: np.ndarray, delta: float, deadzone: float = None) -> np
     return sign * q
 
 
-def deadzone_dequantize(q: np.ndarray, delta: float, deadzone: float = None) -> np.ndarray:
+def deadzone_dequantize(q: np.ndarray, delta: float, deadzone: Optional[float] = None) -> np.ndarray:
     if deadzone is None:
         deadzone = delta
     sign = np.sign(q)

@@ -1,7 +1,29 @@
 import matplotlib.pyplot as plt
+import os
 from visualization.style import set_default_style
 
-def plot_rate_distortion(bitrates, psnrs, label='Quantizer + Huffman'):
+def plot_rd_curves(curves, title="Rate–Distortion Comparison", out_dir="plots_out"):
+    set_default_style()
+    os.makedirs(out_dir, exist_ok=True)
+
+    plt.figure(figsize=(8, 6))
+    for bitrates, psnrs, label in curves:
+        plt.plot(bitrates, psnrs, "o-", linewidth=1.8, markersize=5, label=label)
+
+    plt.xlabel("Average bits per sample")
+    plt.ylabel("PSNR (dB)")
+    plt.title(title)
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+
+    out_path = os.path.join(out_dir, "rd_curves.png")
+    plt.savefig(out_path, dpi=150)
+    print(f"✅ Saved RD plot to {out_path}")
+
+    plt.close()
+
+def plot_rate_distortion(bitrates, psnrs, label):
     set_default_style()
     plt.figure(figsize=(7,5))
     plt.plot(bitrates, psnrs, 'o-', label=label)
@@ -10,8 +32,7 @@ def plot_rate_distortion(bitrates, psnrs, label='Quantizer + Huffman'):
     plt.title('Rate–Distortion Curve')
     plt.legend()
     plt.grid(True)
-    plt.tight_layout()
-    plt.show()
+    plt.savefig("plots_out/rate_distortion.png", dpi=150)
 
 def plot_entropy_reduction(results):
     set_default_style()
@@ -23,5 +44,4 @@ def plot_entropy_reduction(results):
     plt.title('Entropy Reduction vs Quantization')
     plt.legend()
     plt.grid(True)
-    plt.tight_layout()
-    plt.show()
+    plt.savefig("plots_out/entropy_reduction.png", dpi=150)

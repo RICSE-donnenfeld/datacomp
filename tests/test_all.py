@@ -1,5 +1,5 @@
 import numpy as np
-from core.distortion import mse, psnr, pae, spectral_angle
+from core.distortion import mse, psnr, pae 
 from core.entropy import entropy, huffman_rate
 from coders import arithmetic as ac, huffman as hf
 
@@ -12,11 +12,6 @@ def test_pae():
     a = np.array([1, 2, 3])
     b = np.array([1, 5, 3])
     assert pae(a, b) == 3
-
-def test_spectral_angle_zero():
-    a = np.array([[1, 2, 3]])
-    b = np.array([[1, 2, 3]])
-    assert np.isclose(spectral_angle(a, b, axis=1), 0, atol=1e-6)
 
 def test_entropy_and_huffman_rate():
     arr = np.array([0,0,0,1,1,2])

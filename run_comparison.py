@@ -11,8 +11,8 @@ if __name__ == "__main__":
     print("\n--- IMAGE RATE–DISTORTION ---")
     compute_rate_distortion(geo_path, 1024, 256, 242, 2)
 
-    print("\n--- ENTROPY REDUCTION ---")
-    entropy_vs_quantization(geo_path, 1024, 256, 242, 2, [1,5,20,100,1000])
+    #print("\n--- ENTROPY REDUCTION ---")
+    #entropy_vs_quantization(geo_path, 1024, 256, 242, 2, [1,5,20,100,1000])
 
-    print("\n--- AUDIO QUALITY ---")
-    estimate_audio_quality(piano_path)
+    #print("\n--- AUDIO QUALITY ---")
+    #estimate_audio_quality(piano_path)
