@@ -45,3 +45,6 @@ pytest_cache/
 data/*.raw
 results/
 plots_out/*
+
+# module
+external/*
