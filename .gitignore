@@ -44,3 +44,4 @@ pytest_cache/
 # Data / results (optional)
 data/*.raw
 results/
+plots_out/*

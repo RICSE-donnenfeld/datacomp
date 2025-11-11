@@ -4,7 +4,7 @@ from core.quantization import Quantizer
 from core.entropy import entropy
 from visualization.plots import plot_entropy_reduction
 
-def entropy_vs_quantization(image_path, width, height, channels, sample_size, steps):
+def entropy_and_quantization(image_path, width, height, channels, sample_size, steps):
     data = load_raw_image(image_path, width, height, channels, sample_size)
     orig_ent = entropy(data)
     results = []
