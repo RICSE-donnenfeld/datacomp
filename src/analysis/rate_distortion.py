@@ -8,7 +8,7 @@ from visualization.plots import plot_rate_distortion
 def compute_rate_distortion(image_path, width, height, channels, sample_size,
                             quant_steps=None, label="Quantizer + Huffman"):
     if quant_steps is None:
-        quant_steps = [1, 5, 10, 20, 50, 100, 200, 500, 1000]
+        quant_steps = [1, 3, 5, 10, 15, 30, 60, 120, 200]
 
     data = load_raw_image(image_path, width, height, channels, sample_size)
     orig_entropy = entropy(data)

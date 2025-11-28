@@ -28,7 +28,7 @@ def ec_comparison(image_path, width, height, channels, sample_size,
     if quant_steps is None:
         quant_steps = [1, 2, 5, 10, 20, 50, 100, 200]
     if jpeg_qualities is None:
-        jpeg_qualities = [95, 85, 75, 65, 50, 35, 25, 15, 10]
+        jpeg_qualities = [100, 95, 85, 75, 65, 50, 35, 25, 15, 10]
     if jls_nears is None:
         jls_nears = [0, 1, 2, 3, 5, 10]
 

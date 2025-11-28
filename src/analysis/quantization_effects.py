@@ -2,18 +2,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from core.quantization import Quantizer
 
-def show_quantization_histograms(step=5.0, samples=5000):
-    """
-    Generate random data and show how quantization and dequantization affect value distributions.
-    """
-    # Gaussian distribution for realism
-    x = np.random.normal(loc=0, scale=20, size=samples)
+def show_quantization_histograms(image_path, width, height, channels, sample_size,
+                            quant_steps=[1,3,5,10,50,100], label="quantization indexes"):
 
-    q = Quantizer(step=step)
-    indices = q.quantize(x)
-    x_hat = q.dequantize(indices)
+    data = load_raw_image(image_path, width, height, channels, sample_size)
+    for step in quant_steps:
+        q = Quantizer(step)
+        indices = q.quantize(x)
+        x_hat = q.dequantize(indices)
 
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
+    fig, axes = plt.subplots(1, 3, sharey=True)
     bins = np.arange(np.min(x_hat) - step, np.max(x_hat) + step, step)
 
     axes[0].hist(x, bins=50, color="C0", alpha=0.7)
@@ -33,5 +31,5 @@ def show_quantization_histograms(step=5.0, samples=5000):
     print("✅ Saved to quantization_hist.png")
 
 if __name__ == "__main__":
-    show_quantization_histograms(step=5.0)
+    show_quantization_histograms(step=5)
 

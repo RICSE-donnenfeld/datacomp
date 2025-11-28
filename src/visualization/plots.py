@@ -8,7 +8,10 @@ def plot_rd_curves(curves, title="Rate–Distortion Comparison", out_dir="plots_
 
     plt.figure(figsize=(8, 6))
     for bitrates, psnrs, label in curves:
-        plt.plot(bitrates, psnrs, "o-", linewidth=1.8, markersize=5, label=label)
+        if len(bitrates) == 1: # si un seul point
+            plt.scatter(bitrates, psnrs, s=100, marker="*", label=label, zorder=5)
+        else:
+            plt.plot(bitrates, psnrs, "o-", linewidth=1.8, markersize=5, label=label)
 
     plt.xlabel("Average bits per sample")
     plt.ylabel("PSNR (dB)")
@@ -32,7 +35,7 @@ def plot_rate_distortion(bitrates, psnrs, label):
     plt.title('Rate–Distortion Curve')
     plt.legend()
     plt.grid(True)
-    plt.savefig("plots_out/rate_distortion.png", dpi=150)
+    plt.savefig("plots_out/bus-exam1.png", dpi=150)
 
 def plot_entropy_reduction(results):
     set_default_style()
